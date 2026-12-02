@@ -5,6 +5,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-02
+
+### Fixed
+
+- `get-usage` says the period is the marketing plan's billing cycle (the UTC calendar month on free and custom plans), and that transactional emails count on the transactional plan's own period. It used to say the calendar month for everyone.
+
 ## [1.2.0] - 2026-11-10
 
 ### Added

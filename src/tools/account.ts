@@ -64,7 +64,7 @@ export const accountTools: ArselTool[] = [
     method: 'GET',
     path: '/usage',
     description:
-      "Get this month's usage against the organization's plan limits: emails, SMS credits, WhatsApp, push and in-app messages, automation runs and contacts. The period is the UTC calendar month, not the billing cycle. A `limit` of null means the plan sets no limit. `contacts` is the current total, not a monthly count.",
+      "Get the current period's usage against the organization's plan limits: emails, SMS credits, WhatsApp, push and in-app messages, automation runs and contacts. The period is the marketing plan's billing cycle (a yearly plan resets monthly), or the UTC calendar month on free and custom plans; `period_start` and `period_end` give it. Transactional emails count on the transactional plan's own period. A `limit` of null means the plan sets no limit. `contacts` is the current total, not a per-period count.",
     inputSchema: z.object({}),
   },
 ];
