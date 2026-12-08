@@ -263,7 +263,8 @@ describe('createMcpServer', () => {
   it.each([
     ['channel_not_configured', 'send-push-campaign', 'None of the targeted platforms are enabled for this organization', ['update-push-campaign', 'Arsel support']],
     ['sender_not_approved', 'send-sms-campaign', 'No approved marketing sender is provisioned for KSA.', ['change or clear that country in the Arsel dashboard', 'register a sender with Arsel support']],
-    ['sender_not_approved', 'send-sms', 'Sender "Arsel" is not approved for KSA. Current status: PENDING', ['list-sms-senders', 'awaiting approval']],
+    ['sender_not_approved', 'send-sms', 'Sender "Arsel" is not approved for KSA. Current status: PENDING', ['list-sms-senders', 'transactional', 'awaiting review']],
+    ['sender_not_approved', 'send-sms', 'Sender "Arsel" is not approved for KSA. Current status: REJECTED', ['list-sms-senders', 'transactional', 'will not be approved']],
   ])('points %s from %s at set-up instead of the input', async (name, tool, message, hints) => {
     const api = fakeApi(() => ({ status: 400, body: { status_code: 400, name, message } }));
     const client = await connect(api.fetch);

@@ -159,7 +159,7 @@ function recoveryHint(
     return "Something this send needs is not set up for the organization, as the message above says. Do not retry unchanged. Either target only what is set up (a push campaign's `target_platforms` via update-push-campaign; an SMS campaign's country is changed by the user in the Arsel dashboard), or tell the user to set it up: in the Arsel dashboard, or with Arsel support where the message says so.";
   }
   if (error.code === 'sender_not_approved' && tool.name === 'send-sms') {
-    return 'The sender named above is registered but not approved for these numbers\' country yet. Do not retry unchanged. Use another sender approved for that country from list-sms-senders, or tell the user the sender is awaiting approval.';
+    return "The sender named above is registered for these numbers' country but not approved: `PENDING` means it is awaiting review, `REJECTED` means it will not be approved. Do not retry unchanged. Use a sender from list-sms-senders with that `country` and the `transactional` purpose, or tell the user the sender's status.";
   }
   if (error.code === 'sender_not_approved') {
     return "No approved SMS sender covers the countries this campaign targets. Do not retry unchanged. Check list-sms-senders and the campaign's `country` (get-sms-campaign). If the campaign is restricted to a country without a sender, the user can change or clear that country in the Arsel dashboard; otherwise tell the user to register a sender with Arsel support.";
